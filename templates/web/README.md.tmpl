@@ -1,0 +1,38 @@
+# {{.Name}}
+
+| Folder   | What                                                                                     |
+| -------- | ---------------------------------------------------------------------------------------- |
+| `server` | Go server on [minato](https://github.com/swiftly-headquarters/minato): REST, gRPC and gRPC-web on one port, and the built web app. |
+| `web`    | React app with Vite and [Kumiko](https://kumiko.swiftlylabs.net) components.             |
+
+## Development
+
+```bash
+kura dev                       # Vite and the server together, Ctrl-C stops both
+```
+
+`kura dev` also rebuilds the server when you save a file in `server/`, and refreshes `server/api.proto` and `web/src/sdk` when your routes change.
+
+Open http://localhost:8080, not :5173, so the page and the API share an origin. Without Kura, run `npm run dev` in `web` and `go run . -dev` in `server`.
+
+## API and SDK
+
+Add routes in `server/main.go`. Each route is also a gRPC method. `kura dev` regenerates the contract and the TypeScript client on save. Without it:
+
+```bash
+cd web && npm run sdk          # writes server/api.proto and web/src/sdk
+```
+
+Commit both. Pin field numbers with `proto:"N"` tags before you ship, so old clients keep working.
+
+Add Kumiko components with `npx shadcn@latest add @kumiko/<name>` in `web`.
+
+## Build and deploy
+
+```bash
+cd web && npm run build        # into server/dist/web, embedded in the binary
+go build -o out ./server       # one binary; serves the app, REST, gRPC and gRPC-web
+./out                          # listens on $PORT, default 8080
+```
+
+`railpack.json` does the same in [Railpack](https://railpack.com): it builds the web app, then the Go server, and the image runs only the binary. `kura build` runs it.

@@ -1,0 +1,79 @@
+package main
+
+import (
+	"cmp"
+	"context"
+	"embed"
+	"flag"
+	"io/fs"
+	"log"
+	"net/http"
+	"os"
+	"os/signal"
+	"syscall"
+
+	"github.com/swiftly-headquarters/minato/middleware"
+	"github.com/swiftly-headquarters/minato/server"
+	"github.com/swiftly-headquarters/minato/web"
+)
+
+//go:embed all:dist
+var dist embed.FS
+
+type HelloInput struct {
+	Name string `path:"name" minLength:"1" maxLength:"32" doc:"Who to greet" proto:"1"`
+}
+
+type HelloOutput struct {
+	Body struct {
+		Message string `json:"message" example:"Hello, world!" proto:"1"`
+	} `proto:"1"`
+}
+
+func main() {
+	addr := flag.String("addr", ":"+cmp.Or(os.Getenv("PORT"), "8080"), "listen address")
+	dev := flag.Bool("dev", false, "proxy the web app to the Vite dev server on http://localhost:5173")
+	proto := flag.String("proto", "", "write the gRPC contract (.proto) to this file and exit")
+	flag.Parse()
+
+	api := server.New("{{.Name}}", "0.1.0")
+	api.GRPCService = "{{.Package}}.v1.App"	api.Use(middleware.RequestID(middleware.RequestIDConfig{}), middleware.Logger(nil))
+
+	server.Get(api, "/hello/{name}", func(ctx context.Context, in *HelloInput) (*HelloOutput, error) {
+		out := &HelloOutput{}
+		out.Body.Message = "Hello, " + in.Name + "!"
+		return out, nil
+	})
+
+	if *proto != "" {
+		if err := os.WriteFile(*proto, []byte(api.ProtoFile()), 0o644); err != nil {
+			log.Fatal(err)
+		}
+		return
+	}
+
+	server.Handle(api, "GET /healthz", web.Live())
+	server.Handle(api, "/", webApp(*dev))
+
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	log.Printf("listening on %s", *addr)
+	if err := api.Run(ctx, *addr); err != nil {
+		log.Fatal(err)
+	}
+}
+
+func webApp(dev bool) http.Handler {
+	if dev {
+		h, err := web.Proxy("http://localhost:5173")
+		if err != nil {
+			log.Fatal(err)
+		}
+		return h
+	}
+	build, err := fs.Sub(dist, "dist/web")
+	if err != nil {
+		log.Fatal(err)
+	}
+	return web.Static(build, web.Config{SPA: true, Immutable: "/assets/"})
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://schema.railpack.com",
+  "provider": "golang",
+  "packages": {
+    "node": "22"
+  },
+  "exclude": ["web/node_modules", "server/dist/web"],
+  "steps": {
+    "build": {
+      "commands": [
+        "npm --prefix web ci",
+        "npm --prefix web run build",
+        "..."
+      ]
+    }
+  },
+  "deploy": {
+    "inputs": [{ "step": "build", "include": ["out"] }]
+  }
+}
