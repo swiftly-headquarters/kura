@@ -1,6 +1,8 @@
 package templates_test
 
 import (
+	"go/parser"
+	"go/token"
 	"os"
 	"path/filepath"
 	"strings"
@@ -42,6 +44,20 @@ func TestRenderWeb(t *testing.T) {
 		if _, err := os.Stat(filepath.Join(dir, name)); err == nil {
 			t.Errorf("%s should have been renamed", name)
 		}
+	}
+}
+
+func TestRenderedGoParses(t *testing.T) {
+	dir := t.TempDir()
+	if err := templates.Render("web", dir, templates.Data{Name: "my-app", Module: "example.com/my-app", Package: "my_app"}); err != nil {
+		t.Fatal(err)
+	}
+	b, err := os.ReadFile(filepath.Join(dir, "server", "main.go"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := parser.ParseFile(token.NewFileSet(), "main.go", b, parser.AllErrors); err != nil {
+		t.Fatal(err)
 	}
 }
 

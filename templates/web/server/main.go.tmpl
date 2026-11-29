@@ -37,7 +37,8 @@ func main() {
 	flag.Parse()
 
 	api := server.New("{{.Name}}", "0.1.0")
-	api.GRPCService = "{{.Package}}.v1.App"	api.Use(middleware.RequestID(middleware.RequestIDConfig{}), middleware.Logger(nil))
+	api.GRPCService = "{{.Package}}.v1.App"
+	api.Use(middleware.RequestID(middleware.RequestIDConfig{}), middleware.Logger(nil))
 
 	server.Get(api, "/hello/{name}", func(ctx context.Context, in *HelloInput) (*HelloOutput, error) {
 		out := &HelloOutput{}
