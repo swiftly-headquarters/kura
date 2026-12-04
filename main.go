@@ -10,7 +10,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/swiftly-headquarters/kura/templates"
+	"github.com/swiftlylabs/kura/templates"
 )
 
 var kumiko = []string{"@kumiko/button", "@kumiko/card", "@kumiko/input"}

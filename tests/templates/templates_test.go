@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/swiftly-headquarters/kura/templates"
+	"github.com/swiftlylabs/kura/templates"
 )
 
 func TestRenderWeb(t *testing.T) {

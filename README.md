@@ -1,7 +1,7 @@
 # Kura
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
-[![Build Status](https://img.shields.io/github/actions/workflow/status/swiftly-headquarters/kura/build.yml?branch=main)](https://github.com/swiftly-headquarters/kura/actions)
+[![Build Status](https://img.shields.io/github/actions/workflow/status/swiftlylabs/kura/build.yml?branch=main)](https://github.com/swiftlylabs/kura/actions)
 
 Bootstraps new apps on the SwiftlyLabs stack.
 
@@ -10,19 +10,19 @@ Bootstraps new apps on the SwiftlyLabs stack.
 With Go installed:
 
 ```bash
-go install github.com/swiftly-headquarters/kura@latest
+go install github.com/swiftlylabs/kura@latest
 ```
 
 This puts `kura` in `$(go env GOPATH)/bin` (or `GOBIN`), which must be on your `PATH`. The binary is static and has the templates built in, so you can copy it anywhere.
 
-Or grab an archive from the [latest release](https://github.com/swiftly-headquarters/kura/releases/latest):
+Or grab an archive from the [latest release](https://github.com/swiftlylabs/kura/releases/latest):
 
 | Archive                                                                                                                 | Use when            |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------- |
-| [`kura-win-x64.zip`](https://github.com/swiftly-headquarters/kura/releases/latest/download/kura-win-x64.zip)             | Windows             |
-| [`kura-linux-x64.zip`](https://github.com/swiftly-headquarters/kura/releases/latest/download/kura-linux-x64.zip)         | Linux               |
-| [`kura-linux-arm64.zip`](https://github.com/swiftly-headquarters/kura/releases/latest/download/kura-linux-arm64.zip)     | Linux on ARM        |
-| [`kura-osx-arm64.zip`](https://github.com/swiftly-headquarters/kura/releases/latest/download/kura-osx-arm64.zip)         | macOS Apple Silicon |
+| [`kura-win-x64.zip`](https://github.com/swiftlylabs/kura/releases/latest/download/kura-win-x64.zip)             | Windows             |
+| [`kura-linux-x64.zip`](https://github.com/swiftlylabs/kura/releases/latest/download/kura-linux-x64.zip)         | Linux               |
+| [`kura-linux-arm64.zip`](https://github.com/swiftlylabs/kura/releases/latest/download/kura-linux-arm64.zip)     | Linux on ARM        |
+| [`kura-osx-arm64.zip`](https://github.com/swiftlylabs/kura/releases/latest/download/kura-osx-arm64.zip)         | macOS Apple Silicon |
 
 On Linux and macOS, `chmod +x kura` after unzipping.
 
@@ -40,14 +40,14 @@ kura new web [-module github.com/acme/my-app] my-app
 
 | Template | Creates |
 | -------- | ------- |
-| `web`    | `server/`: Go server on [minato](https://github.com/swiftly-headquarters/minato). `web/`: React app with Vite and [Kumiko](https://kumiko.swiftlylabs.net). `railpack.json`: builds both into one image. |
+| `web`    | `server/`: Go server on [minato](https://github.com/swiftlylabs/minato). `web/`: React app with Vite and [Kumiko](https://kumiko.swiftlylabs.net). `railpack.json`: builds both into one image. |
 
 `kura new web` writes the template, then runs:
 
 1. `go mod tidy` in `server`, which picks the latest minato.
 2. `npm install` in `web`.
 3. `npx shadcn add @kumiko/button @kumiko/card @kumiko/input`, for the example page.
-4. `npm run sdk`: the server writes its gRPC contract (`server/api.proto`), and [takumi](https://github.com/swiftly-headquarters/takumi) turns it into a gRPC-web TypeScript client in `web/src/sdk`.
+4. `npm run sdk`: the server writes its gRPC contract (`server/api.proto`), and [takumi](https://github.com/swiftlylabs/takumi) turns it into a gRPC-web TypeScript client in `web/src/sdk`.
 
 How the app works:
 

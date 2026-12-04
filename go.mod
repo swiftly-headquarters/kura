@@ -1,3 +1,3 @@
-module github.com/swiftly-headquarters/kura
+module github.com/swiftlylabs/kura
 
 go 1.24

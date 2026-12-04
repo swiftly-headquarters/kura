@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "sdk": "go -C ../server run . -proto api.proto && go run github.com/swiftly-headquarters/takumi@v0.1.2 -input ../server/api.proto -output src/sdk -lang typescript"
+    "sdk": "go -C ../server run . -proto api.proto && go run github.com/swiftlylabs/takumi@latest -input ../server/api.proto -output src/sdk -lang typescript"
   },
   "dependencies": {
     "@fontsource-variable/outfit": "^5.2.8",
